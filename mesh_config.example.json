@@ -1,0 +1,71 @@
+{
+  "_readme": "setup.sh copies this to mesh_config.json ONLY if that file is missing. Lower priority number = tried first. roles: [\"*\"] = every role; or any of architect, coder, reviewer, re_analyst, general.",
+  "nodes": [
+    {
+      "name": "PC-RTX-3060",
+      "kind": "llama",
+      "host": "your-pc-name.nord",
+      "port": 8080,
+      "build_agent_port": 8090,
+      "mac": "",
+      "wol_broadcast": "255.255.255.255",
+      "roles": ["*"],
+      "priority": 1,
+      "enabled": true,
+      "ping_timeout_s": 1.5
+    },
+    {
+      "name": "Friend-PC",
+      "kind": "llama",
+      "host": "friend-pc-name.nord",
+      "port": 8080,
+      "build_agent_port": 8090,
+      "mac": "",
+      "roles": ["re_analyst", "reviewer"],
+      "priority": 2,
+      "enabled": false,
+      "ping_timeout_s": 1.5
+    },
+    {
+      "name": "Cloud-API",
+      "kind": "cloud",
+      "base_url": "https://api.anthropic.com/v1",
+      "api_key_env": "CLOUD_API_KEY",
+      "model": "claude-sonnet-5-5",
+      "max_tokens": 4096,
+      "roles": ["architect", "coder", "reviewer"],
+      "priority": 10,
+      "enabled": true,
+      "_note": "re_analyst is deliberately excluded so decompiled third-party code never leaves your own hardware. Any OpenAI-compatible base_url works."
+    },
+    {
+      "name": "S23-Local",
+      "kind": "llama",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "roles": ["*"],
+      "priority": 50,
+      "enabled": true,
+      "ping_timeout_s": 0.5
+    }
+  ],
+  "build": {
+    "order": ["pc", "github", "local"],
+    "agent_token_env": "BUILD_AGENT_TOKEN",
+    "github": {
+      "repo": "",
+      "branch": "main",
+      "workflow": "build-apk.yml",
+      "create_if_missing": true,
+      "poll_timeout_s": 1500
+    }
+  },
+  "wol": {
+    "auto_wake_for_builds": true,
+    "wait_seconds": 90
+  },
+  "web_ui": {
+    "host": "127.0.0.1",
+    "port": 7860
+  }
+}

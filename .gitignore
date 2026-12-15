@@ -1,0 +1,18 @@
+# Secrets & per-device config (never committed)
+.env
+mesh_config.json
+# Generated
+workspace/
+outputs/
+.decompiled_tmp/
+.apktool_tmp/
+last_apk_blueprint.md
+llama.cpp/
+llama-server.log
+models/*.gguf
+tools/*
+!tools/.gitkeep
+target-apk/*
+!target-apk/.gitkeep
+__pycache__/
+*.pyc

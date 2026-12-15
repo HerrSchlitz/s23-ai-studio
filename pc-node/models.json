@@ -1,0 +1,24 @@
+{
+  "_readme": "pc_node.py picks the LARGEST tier your total VRAM allows (whose files are downloaded). Edit names/urls to swap in other GGUFs (e.g. abliterated builds); for split GGUFs list every shard, first shard first. Verify URLs if a download 404s.",
+  "draft": {
+    "name": "qwen2.5-coder-0.5b-instruct-q4_0.gguf",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_0.gguf"
+  },
+  "tiers": {
+    "7b": {
+      "min_vram_gb": 6, "ctx": 16384, "np": 2,
+      "files": [{"name": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+                 "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf"}]
+    },
+    "14b": {
+      "min_vram_gb": 10, "ctx": 16384, "np": 2,
+      "files": [{"name": "qwen2.5-coder-14b-instruct-q4_k_m.gguf",
+                 "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m.gguf"}]
+    },
+    "32b": {
+      "min_vram_gb": 19, "ctx": 32768, "np": 2,
+      "files": [{"name": "qwen2.5-coder-32b-instruct-q3_k_m.gguf",
+                 "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF/resolve/main/qwen2.5-coder-32b-instruct-q3_k_m.gguf"}]
+    }
+  }
+}
